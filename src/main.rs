@@ -45,7 +45,7 @@ struct Mensaje {
         .timeout(Duration::from_millis(1000))
         .open()?;
     
-let mut commando = if repor == "X" { "I0X" } else { "I0Z" };    
+let  commando = if repor == "X" { "I0X" } else { "I0Z" };    
 
 
 let reporte: Vec<u8> = components::emitir_reporte::emitir_reporte(commando, 0x02, 0x03);
