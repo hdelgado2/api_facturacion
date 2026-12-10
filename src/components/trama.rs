@@ -3,20 +3,20 @@
 pub struct Trama {
     
     x: String,
-    stx: String,
-    etx: String,
-    lrc: String,
+    stx: u8,
+    etx: u8,
+    lrc: u8,
 
 }
 
 
 impl Trama {
-    pub fn new(x: String, stx: String, etx: String, lrc: String) -> Self {
+    pub fn new(x: String, stx: u8, etx: u8, lrc: u8) -> Self {
         Trama {
-            x: x,
-            stx: stx,
-            etx: etx,
-            lrc: lrc,
+            x,
+            stx,
+            etx,
+            lrc,
         }
     }
 
@@ -25,16 +25,16 @@ impl Trama {
         &self.x
     }
 
-    pub fn get_stx(&self) -> &String {
-        &self.stx
+    pub fn get_stx(&self) -> u8 {
+        self.stx
     }
 
-    pub fn get_etx(&self) -> &String {
-        &self.etx
+    pub fn get_etx(&self) -> u8 {
+        self.etx
     }
 
-    pub fn get_lrc(&self) -> &String {
-        &self.lrc
+    pub fn get_lrc(&self) -> u8 {
+        self.lrc
     }
 
 }
