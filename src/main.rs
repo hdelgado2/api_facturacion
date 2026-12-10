@@ -27,6 +27,9 @@ struct Mensaje {
     mensaje: String,
 }
 
+
+
+
  fn reporte(repor: &str) -> serialport::Result<Vec<u8>> {
 
      let port_name = "COM1"; // Cambia esto al nombre de tu puerto serie
@@ -41,11 +44,11 @@ struct Mensaje {
         .flow_control(control_flujo)
         .timeout(Duration::from_millis(1000))
         .open()?;
-
     
+let mut commando = if repor == "X" { "I0X" } else { "I0Z" };    
 
 
-let reporte: Vec<u8> = components::emitir_reporte::emitir_reporte(repor, 0x02, 0x03);
+let reporte: Vec<u8> = components::emitir_reporte::emitir_reporte(commando, 0x02, 0x03);
 
 println!("Enviando bytes: {:02X?}", reporte);
 
