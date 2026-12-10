@@ -31,8 +31,9 @@ fn main() -> serialport::Result<()>{
         .timeout(Duration::from_millis(1000))
         .open()?;
   
+    let reporte: Vec<u8> = components::emitir_reporte::emitir_reporte("I0X", 0x02, 0x03).into_bytes();
 
-      port.write_all(&components::emitir_reporte::emitir_reporte("I0X", 0x02, 0x03).into_bytes()).unwrap();
+      port.write_all(&reporte).unwrap();
 
 
 
