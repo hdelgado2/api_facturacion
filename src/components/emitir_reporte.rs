@@ -11,7 +11,8 @@ pub fn calcular_lrc(reporte: &str, fin: u8) -> u8 {
         ^ fin
 }
 
-pub fn emitir_reporte(reporte: &str, inicio: u8, fin: u8) -> String { 
+// En src/components/emitir_reporte.rs
+pub fn emitir_reporte(reporte: &str, inicio: u8, fin: u8) -> Vec<u8> {
     let lrc = calcular_lrc(reporte, fin);
     let trama = Trama::new(reporte.to_string(), inicio, fin, lrc);
 
@@ -21,11 +22,7 @@ pub fn emitir_reporte(reporte: &str, inicio: u8, fin: u8) -> String {
     crear_trama.push(trama.get_etx());
     crear_trama.push(trama.get_lrc());
 
-    //println!("Trama en bytes: {:?}", crear_trama);
-    
+    crear_trama
+} 
 
-    bytes_to_hex(&crear_trama)
-    
-    
-}
 
